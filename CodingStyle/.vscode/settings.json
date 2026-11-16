@@ -1,0 +1,15 @@
+{
+  // Tutorial part 1 (built-in style settings): equivalent of IntelliJ
+  // Settings > Editor > Code Style > Java, saved to this project.
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+
+  // Java formatting comes from the Extension Pack for Java (redhat.java).
+  // The Eclipse profile below turns off spaces around assignment operators.
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java"
+  },
+  "java.format.settings.url": ".vscode/java-formatter.xml",
+  "java.format.settings.profile": "CodingStyle"
+}
