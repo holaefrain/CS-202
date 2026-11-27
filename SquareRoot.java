@@ -8,7 +8,13 @@ public class SquareRoot {
         // System.out.print(args.length);
         String numberString = args[0];
 
-        double number = Double.parseDouble(numberString);
+        double number;
+        try {
+            number = Double.parseDouble(numberString);
+        } catch (NumberFormatException e) {
+            System.out.println("Usage: SquareRoot number_to_calculate");
+            return;
+        }
         number = Math.abs(number);   //Force to be non-negative
 
         double low, high, middle, oldMiddle, middleSquared;
@@ -16,8 +22,8 @@ public class SquareRoot {
 
         // Set initial bounds
         low = 0;
-        high = number;
-        middle = number;
+        high = Math.max(1, number);   // sqrt(x) > x when 0 < x < 1
+        middle = high;
         oldMiddle = -1;
 
         // Keep going until accurate enough.
