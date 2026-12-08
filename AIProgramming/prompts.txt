@@ -1,0 +1,81 @@
+AI Programming Tutorial - Prompts Used
+AI assistant: Claude (Anthropic), used in place of ChatGPT
+
+Prompts are listed in the order they were sent. Each prompt continued the same
+conversation, so later prompts build on Claude's earlier answers.
+
+
+Part One: Code Completion
+-------------------------
+
+1. Write a Java function that calculates the nth Fibonacci number.
+   -> Claude gave a recursive version. Pasted as fibonacciOne.
+
+2. Rewrite that Fibonacci function without recursion.
+   -> Claude gave an iterative version using a loop. Pasted as fibonacciTwo.
+
+3. Write a Java function that calculates the factorial of a number.
+   -> Claude gave a recursive version returning a long. Pasted as factorialOne.
+
+4. Modify the factorial function so it can handle large numbers.
+   -> Claude switched to BigInteger and a loop so it no longer overflows past 20!
+      or risks a stack overflow. Pasted as factorialTwo.
+
+5. Add a limitation to the factorial function so that it only calculates the
+   factorial of odd numbers.
+   -> Claude added a check that throws an IllegalArgumentException for even or
+      negative input. Pasted as factorialThree.
+
+
+Part Two: Code Refactoring
+--------------------------
+
+6. Here is a Java function that calculates the area of a circle:
+   [pasted calculateCircleArea]
+   Simplify it as much as possible.
+   -> Claude pointed out that the loop does not actually compute the area
+      (calculateCircleArea(1) returns about 0.0000038 instead of pi) and
+      replaced it with the formula Math.PI * r * r.
+
+7. Is that the simplest possible solution?
+   -> Claude confirmed that Math.PI * r * r is the simplest form.
+
+8. This function should calculate the sum of a geometric series, but it has a
+   bug. Can you find it?
+   [pasted geometricSeriesSum]
+   -> Claude found that the formula is missing the division by (1 - ratio).
+      The correct formula is firstTerm * (1 - ratio^n) / (1 - ratio).
+
+9. This function calculates the nth harmonic number but it is very slow. How
+   can it be optimized?
+   [pasted harmonicNumber]
+   -> Claude pointed out that the nested loop multiplies 1/j together, so each
+      term is 1/i! instead of 1/i. The function returns the wrong value as well
+      as being slow (harmonicNumber(4) gives 1.708 instead of 2.083). It
+      replaced it with a single loop that adds 1.0 / i, which is O(n) and correct.
+
+
+Part Three: Explaining Code
+---------------------------
+
+10. Explain what this Java function does:
+    [pasted function1]
+    -> Claude explained that it counts up from 2, tests each number for
+       primality by checking divisors up to its square root, and returns the
+       nth prime number.
+
+11. Explain what this Java function does:
+    [pasted function2]
+    -> Claude explained that it sums the Leibniz series 1 - 1/3 + 1/5 - ...
+       and multiplies by 4 to approximate pi.
+
+12. Explain what this Java function does:
+    [pasted function3]
+    -> Claude explained that it uses Heron's formula to compute the area of a
+       triangle from its three side lengths.
+
+13. Suggest better names for these three functions and their variables, and
+    write a one sentence comment for each one.
+    -> Claude suggested nthPrime, approximatePi and triangleAreaFromSides, and
+       variable names such as primesFound, candidate, isPrime, divisor,
+       seriesSum, numTerms, semiPerimeter and sideA/sideB/sideC.
