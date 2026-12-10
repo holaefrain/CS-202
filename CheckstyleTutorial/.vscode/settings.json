@@ -1,0 +1,14 @@
+{
+  // Sun Checks wants 4-space indents with no tab characters, lines of at
+  // most 80 characters, no trailing spaces, and a newline at the end of the
+  // file. These settings make VS Code write code that way.
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.rulers": [80],
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java"
+  }
+}

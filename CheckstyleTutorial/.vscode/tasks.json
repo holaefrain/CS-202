@@ -1,0 +1,67 @@
+{
+  // VS Code stand-in for the CheckStyle-IDEA plugin window.
+  // Run with Cmd+Shift+P > "Tasks: Run Task" > pick a Checkstyle task.
+  // Each violation is listed in the Problems panel (Cmd+Shift+M) and
+  // underlined in the editor. "severity": "warning" is the same as the
+  // plugin's "Treat Checkstyle errors as warnings" checkbox.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Checkstyle: Sun Checks",
+      "type": "process",
+      "command": "java",
+      "args": [
+        "-jar", "${workspaceFolder}/checkstyle-14.5.0-all.jar",
+        "-c", "${workspaceFolder}/src/sun_checks.xml",
+        "${workspaceFolder}/src/CheckstyleExample.java"
+      ],
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "clear": true },
+      "problemMatcher": {
+        "owner": "checkstyle-sun",
+        "source": "Sun Checks",
+        "fileLocation": "absolute",
+        "severity": "warning",
+        "pattern": {
+          "regexp": "^\\[(?:ERROR|WARN|INFO)\\] (.+?\\.java):(\\d+):(?:(\\d+):)? (.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      }
+    },
+    {
+      "label": "Checkstyle: Google Checks",
+      "type": "process",
+      "command": "java",
+      "args": [
+        "-jar", "${workspaceFolder}/checkstyle-14.5.0-all.jar",
+        "-c", "${workspaceFolder}/src/google_checks.xml",
+        "${workspaceFolder}/src/CheckstyleExample.java"
+      ],
+      "group": "test",
+      "presentation": { "reveal": "always", "clear": true },
+      "problemMatcher": {
+        "owner": "checkstyle-google",
+        "source": "Google Checks",
+        "fileLocation": "absolute",
+        "severity": "warning",
+        "pattern": {
+          "regexp": "^\\[(?:ERROR|WARN|INFO)\\] (.+?\\.java):(\\d+):(?:(\\d+):)? (.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      }
+    },
+    {
+      "label": "Run CheckstyleExample (no port)",
+      "type": "process",
+      "command": "java",
+      "args": ["${workspaceFolder}/src/CheckstyleExample.java"],
+      "problemMatcher": []
+    }
+  ]
+}
